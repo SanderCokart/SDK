@@ -1,0 +1,4 @@
+.idea/
+temurin-jdk-*/
+javafx-sdk-*/
+*.class

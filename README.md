@@ -11,3 +11,17 @@ Current contents:
 
 Java projects reference these via `..\SDK\temurin-jdk-25.0.5.1+2\bin\javac.exe`
 / `java.exe` and, for JavaFX, `--module-path ..\SDK\javafx-sdk-25.0.5.1\lib`.
+
+## Example scaffold
+
+`examples/` holds two minimal programs that prove the toolchain in
+this folder works. The SDK distributions themselves are not committed
+(see `.gitignore`); only the examples are. Run from this folder:
+
+```powershell
+.\temurin-jdk-25.0.5.1+2\bin\javac.exe examples\HelloWorld.java
+.\temurin-jdk-25.0.5.1+2\bin\java.exe -cp examples HelloWorld
+
+.\temurin-jdk-25.0.5.1+2\bin\javac.exe --module-path .\javafx-sdk-25.0.5.1\lib --add-modules javafx.controls -d examples examples\HelloJavaFX.java
+.\temurin-jdk-25.0.5.1+2\bin\java.exe --enable-native-access=ALL-UNNAMED --module-path .\javafx-sdk-25.0.5.1\lib --add-modules javafx.controls -cp examples HelloJavaFX
+```
